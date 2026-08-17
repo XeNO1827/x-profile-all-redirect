@@ -46,4 +46,5 @@
 
   window.addEventListener("popstate", redirectProfileToAll);
   window.addEventListener("hashchange", redirectProfileToAll);
+  setInterval(redirectProfileToAll, 200);
 })();
