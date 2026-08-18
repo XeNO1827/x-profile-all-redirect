@@ -60,11 +60,10 @@
     if (!allUrl) return;
 
     // Xが画面遷移を処理する前にリンク先を変更する。
-    // これにより通常プロフィールを経由せず、1回の遷移で /all を開く。
     anchor.href = allUrl.href;
   }
 
-  function redirectProfileToAll() {
+  function routeProfileToAll() {
     const currentUrl = location.href;
     if (currentUrl === lastCheckedUrl) return;
     lastCheckedUrl = currentUrl;
@@ -72,30 +71,47 @@
     const url = getProfileAllUrl(currentUrl);
     if (!url) return;
 
-    location.replace(url.href);
+    // ドキュメントを再読み込みせず、Xが作成した現在の履歴項目だけを
+    // /all に置き換える。直前ページとスクロール状態を残す。
+    const state = history.state;
+    history.replaceState(state, "", url.href);
+    window.dispatchEvent(new PopStateEvent("popstate", { state }));
   }
 
-  // 左クリック、中央クリック、新しいタブで開く操作などに先回りする。
-  document.addEventListener("pointerdown", rewriteProfileLinkBeforeNavigation, true);
-  document.addEventListener("click", rewriteProfileLinkBeforeNavigation, true);
-  document.addEventListener("auxclick", rewriteProfileLinkBeforeNavigation, true);
+  // Xが操作を処理する前にプロフィールリンクを書き換える。
+  document.addEventListener(
+    "pointerdown",
+    rewriteProfileLinkBeforeNavigation,
+    true
+  );
+  document.addEventListener(
+    "click",
+    rewriteProfileLinkBeforeNavigation,
+    true
+  );
+  document.addEventListener(
+    "auxclick",
+    rewriteProfileLinkBeforeNavigation,
+    true
+  );
 
-  // 初回表示。
-  redirectProfileToAll();
+  // URLを直接入力した場合の初回処理。
+  routeProfileToAll();
 
-  // X内のリンク移動はページ再読込を伴わないため、History APIの変更を監視する。
+  // 拡張機能側から確認できるHistory API変更を監視する。
   for (const method of ["pushState", "replaceState"]) {
     const original = history[method];
+
     history[method] = function (...args) {
       const result = original.apply(this, args);
-      queueMicrotask(redirectProfileToAll);
+      queueMicrotask(routeProfileToAll);
       return result;
     };
   }
 
-  window.addEventListener("popstate", redirectProfileToAll);
-  window.addEventListener("hashchange", redirectProfileToAll);
+  window.addEventListener("popstate", routeProfileToAll);
+  window.addEventListener("hashchange", routeProfileToAll);
 
-  // History APIを捕捉できない場合の予備確認。
-  setInterval(redirectProfileToAll, 200);
+  // Xの内部遷移を拡張機能側から捕捉できない場合の予備確認。
+  setInterval(routeProfileToAll, 200);
 })();
