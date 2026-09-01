@@ -61,6 +61,8 @@ GitHub版はChrome Web Store版ではないため、自動更新されません�
 * 本拡張機能はX Corp.とは無関係の非公式ツールです。
 * 不具合報告は[Issues](https://github.com/XeNO1827/x-profile-all-redirect/issues)へお願いします。ログイン情報、Cookie、個人情報は投稿しないでください。
 
+* 投げ銭リンク https://buymeacoffee.com/rhythmtowel
+
 ## English
 
 A Chrome extension that automatically switches regular X profile pages to the **All** timeline.
