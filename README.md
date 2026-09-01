@@ -61,7 +61,7 @@ GitHub版はChrome Web Store版ではないため、自動更新されません�
 * 本拡張機能はX Corp.とは無関係の非公式ツールです。
 * 不具合報告は[Issues](https://github.com/XeNO1827/x-profile-all-redirect/issues)へお願いします。ログイン情報、Cookie、個人情報は投稿しないでください。
 
-* 投げ銭リンク https://buymeacoffee.com/rhythmtowel
+* Buy me a coffeeリンク https://buymeacoffee.com/rhythmtowel
 
 ## English
 
@@ -115,6 +115,8 @@ X (formerly Twitter) frequently changes its features and user interface. These c
 If X restores the previous default behavior of showing all posts on regular profile pages, switching to`/all`may no longer be necessary. Disable or remove the extension in that case.
 
 This project is unofficial and is not affiliated with, endorsed by, or sponsored by X Corp. X and Twitter are trademarks of their respective owners.
+
+Buy me a coffee link https://buymeacoffee.com/rhythmtowel
 
 ## Changelog
 
